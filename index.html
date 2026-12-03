@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Love</title>
+    <title>My Diary - Rose Vintage Book</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
@@ -35,8 +35,7 @@
             padding: 20px;
             font-family: 'Noto Serif Sinhala', serif;
             color: var(--ink-color);
-            background:
-                radial-gradient(circle at top, var(--bg-rose-glow), var(--bg-dark) 70%);
+            background: radial-gradient(circle at top, var(--bg-rose-glow), var(--bg-dark) 70%);
         }
 
         /* Lock Screen */
@@ -68,11 +67,11 @@
             text-align: center;
             color: #fff2f6;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+            font-family: system-ui, -apple-system, sans-serif;
         }
 
         .lock-card h2 {
-            font-family: 'Abhaya Libre', serif;
-            font-size: 1.7rem;
+            font-size: 1.6rem;
             color: #ffd6e2;
             margin-bottom: 8px;
         }
@@ -90,9 +89,9 @@
             border: 1px solid #d98ca3;
             background: #230d15;
             color: #fff5f8;
-            font-size: 1.05rem;
+            font-size: 1rem;
             text-align: center;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             outline: none;
             margin-bottom: 12px;
         }
@@ -104,7 +103,6 @@
             border: 1px solid #f5bfd0;
             background: linear-gradient(135deg, #b55271, #87354f);
             color: #fff;
-            font-family: 'Noto Serif Sinhala', serif;
             font-size: 0.98rem;
             cursor: pointer;
         }
@@ -116,7 +114,7 @@
             color: #ff9eb5;
         }
 
-        /* ඇත්තම පොතක් වගේ දෙපැත්තට ඇරුණු Book Spread */
+        /* Open Book Spread */
         .book-wrapper {
             width: 100%;
             max-width: 920px;
@@ -139,7 +137,6 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
 
-        /* මැද පොත් කටුව (Center Spine Shadow) */
         .open-book::after {
             content: "";
             position: absolute;
@@ -165,10 +162,8 @@
             padding: 34px 32px 46px;
             overflow-y: auto;
             max-height: 620px;
-            transition: opacity 0.3s ease, transform 0.35s ease;
         }
 
-        /* වම් පිටුව (Rose Vintage Tint) */
         .left-page {
             background-color: var(--paper-rose);
             background-image:
@@ -183,7 +178,6 @@
             box-shadow: inset -18px 0 24px -18px rgba(58, 18, 32, 0.25);
         }
 
-        /* දකුණු පිටුව (Warm Vintage Cream + Subtle Rose) */
         .right-page {
             background-color: var(--paper-vintage);
             background-image:
@@ -198,7 +192,7 @@
         }
 
         .page-anim {
-            animation: pageFade 0.4s ease;
+            animation: pageFade 0.35s ease;
         }
 
         @keyframes pageFade {
@@ -225,7 +219,7 @@
 
         .entry-title {
             font-family: 'Abhaya Libre', serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: var(--rose-deep);
             margin-bottom: 14px;
@@ -239,23 +233,13 @@
             white-space: pre-line;
         }
 
-        .quote-box {
-            margin-top: 22px;
-            padding: 16px 18px;
-            border-left: 3px solid var(--rose-accent);
-            background: rgba(255, 245, 248, 0.55);
-            border-radius: 0 10px 10px 0;
-            font-size: 0.98rem;
-            line-height: 1.75;
-            color: #4f2231;
-        }
-
         .page-num {
             position: absolute;
             bottom: 14px;
             font-size: 0.85rem;
             color: #87475c;
             font-weight: 600;
+            font-family: system-ui, -apple-system, sans-serif;
         }
 
         .left-page .page-num {
@@ -274,6 +258,7 @@
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
+            font-family: system-ui, -apple-system, sans-serif;
         }
 
         .book-btn {
@@ -282,7 +267,6 @@
             border: 1px solid #f0b6c8;
             padding: 10px 22px;
             border-radius: 25px;
-            font-family: 'Noto Serif Sinhala', serif;
             font-size: 0.94rem;
             cursor: pointer;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
@@ -304,7 +288,6 @@
             padding: 0 6px;
         }
 
-        /* Mobile / Small Screen */
         @media (max-width: 768px) {
             .open-book {
                 grid-template-columns: 1fr;
@@ -332,11 +315,11 @@
     <!-- Lock Screen -->
     <div class="lock-screen" id="lockScreen">
         <div class="lock-card">
-            <h2>unsaid feelings</h2>
-            <p>Enter password</p>
+            <h2>Private Diary</h2>
+            <p>Enter password to open the diary</p>
             <form id="unlockForm">
-                <input type="password" id="passInput" class="pass-input" placeholder="••••" autocomplete="off" required>
-                <button type="submit" class="unlock-btn">Start</button>
+                <input type="password" id="passInput" class="pass-input" placeholder="Password" autocomplete="off" required>
+                <button type="submit" class="unlock-btn">Unlock</button>
             </form>
             <div class="error-msg" id="errorMsg"></div>
         </div>
@@ -350,14 +333,14 @@
     </div>
 
     <div class="controls">
-        <button class="book-btn" id="prevSpread" disabled>❮ Previous</button>
-        <span class="spread-indicator" id="spreadLabel">page 1 - 2</span>
-        <button class="book-btn" id="nextSpread">Next ❯</button>
+        <button class="book-btn" id="prevSpread" disabled>❮ Previous Pages</button>
+        <span class="spread-indicator" id="spreadLabel">Pages 1 - 2</span>
+        <button class="book-btn" id="nextSpread">Next Pages ❯</button>
         <button class="book-btn" id="lockBtn">🔒 Lock</button>
     </div>
 
     <script>
-        const SECRET_PASSCODE = "2026";
+        const ALLOWED_PASSWORDS = ["forevermine", "hiranya"];
 
         const lockScreen = document.getElementById("lockScreen");
         const unlockForm = document.getElementById("unlockForm");
@@ -367,12 +350,13 @@
 
         unlockForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            if (passInput.value === SECRET_PASSCODE) {
+            const entered = passInput.value.trim().toLowerCase();
+            if (ALLOWED_PASSWORDS.includes(entered)) {
                 errorMsg.textContent = "";
                 passInput.value = "";
                 lockScreen.classList.add("unlocked");
             } else {
-                errorMsg.textContent = "wrong password,please try again.";
+                errorMsg.textContent = "Incorrect password. Try again.";
                 passInput.select();
             }
         });
@@ -384,46 +368,51 @@
             setTimeout(() => passInput.focus(), 100);
         });
 
-        // දිනපොතේ පිටු (Spread pairs: [Left Page, Right Page])
+        // කතාව එක දිගට පිටු වලට
         const spreads = [
             {
-                label: "පිටු 1 - 2",
+                label: "Pages 1 - 2",
                 left: {
                     num: "1",
-                    date: "2026 සැප්තැම්බර් 27 - ඉරිදා",
-                    title: "නොහිතූ හමුවීමක්...",
-                    text: `එදා ඉරිදා දවසක්. මට Maths class තිබුණා. මට ඒ වෙද්දි අවුරුදු ගාණක් හිතේ තියන් හිටපු crush එකක් හිටියා. එදත් class ගියේ එයාව බලන්නම තමයි. class එකේ sir ගෑණු ළමයි පිරිමි ළමයි මාරු කරලනේ දාන්නේ. මම crush එකව පේන්න කියලා එයාට පේළි දෙක තුනක් පිටිපස්සෙන් ඉඳගන්න ගියා.
-
-මගේ හොඳම යාළුවා ඒ වෙලාවේ තව කෙල්ලෙක්ව පෙන්නලා කිව්වා, "අඩෝ අරකි නම් මරු නේ, මට set කරගන්න ඕනේ" කියලා. මට ඒක ගාණක් වුණේ නෑ, මම ඒ කෙල්ල දිහා බැලුවෙවත් නෑ. කොහොම හරි මම ඉඳගත්තේ ඒ යාළුවා පෙන්නපු කෙල්ලට ඉස්සරහින්. එතකොට නම් මම පොඩ්ඩක් එයා දිහා බැලුවා. ඇත්තටම එයා ලස්සනයි තමයි කියලා මටත් තේරුණා.`
+                    date: "27/09/2026",
+                    title: "27/09/2026",
+                    text: `දවස 27/09/2026 .එදා ඉරිද දවසක්.මට maths class තිබුන එදා.මට ඒ වෙද්දි හිටිය අවුරුදු ගානක් crush කරන් හිටපු crush එකක්.එයා ගැන මං කලින් ලියල තියෙයි.මං class යන්නෙ එයාව බලන්න තමයි ඉතින්.එදත් class ගියෙ එයාව බලන්න.ඒ class එකේ sir ගෑණු ළමයි පිරිමි ළමයි මාරු කරල දාන්නෙ.මං crush එකව පේන්න කියල එයාට පේලි දෙක තුනක් පිටිපස්සෙන් ඉදගන්න ගියා.`
                 },
                 right: {
                     num: "2",
-                    date: "2026 සැප්තැම්බර් 27 - තවත් මතක",
-                    title: "ඒ ඇස් සහ හුරුපුරුදු හැඟීම",
-                    text: `යාළුවා ඉඳගත්තේ මටත් ඉස්සරහ පේළියෙන්. ඌත් sir අහක බලනකන් ඉඳලා ටක්ගාලා මගේ ළඟට ආවා, අර කෙල්ලව talk කරගන්න කියලා. මට කලින් ඒ ගැන ගාණක් නොතිබුණත්, යාළුවා talk කරපු නිසා මටත් කතා කරන්න හිතුණා. යාළුවා එතන හිටපු තව යාළුවෙක් ලවා ඇහුවා කොල්ලෙක් ඉන්නවද කියලා. එයා "ඔව් ඉන්නවා" කිව්වා. අපි "සිරාවටද?" කියලා අහලා, "එහෙනම් ධමනියට අපිට එන්න බැරිද?" ගගා පොඩ්ඩක් විහිළු කරා. හැබැයි එයාට අපිත් එක්ක කතා කරන්න ලොකු උවමනාවක් නැති බවත් මට තේරුණා.
-
-මගේ ඉස්කෝලේ එහෙම අහලා, එහේ ඉන්න එයාගේ යාළුවෝ අඳුරනවද කියලා අහ අහ කතා කරන්න හැදුවා. අපිත් වැඩිය ගණන් ගත්තේ නෑ. ඒත් මට එයා දිහා නොබලා ඉන්න හිතුණේ නෑ. සැරෙන් සැරේ එයා දිහා බැලුවා.`,
-                    quote: "එක සැරයක් eye contact set වෙලා තත්පර 5ක් 6ක් වගේ එක දිගට බලන් හිටියා. ඒ වෙලාවේ නම් මගේ හිතටත් මොකක් හරි වුණා..."
+                    date: "27/09/2026",
+                    title: "Continued",
+                    text: `මගෙ හොදම යාලුව ඒ වෙලාවෙ මට තව කෙල්ලෙක් පෙන්නල කිව්ව අඩෝ අරකි නම් මරු නේ මට set කර ගන්න ඕනෙ කියල.මට ඒක ගානක් උනේ නෑ මං ඒ කෙල්ල දිහා බැලුවෙවත් නෑ.කොහොම හරි මං ඉද ගත්තෙ ඒ යාලුව පෙන්නපු කෙල්ලට ඉස්සරහින්.ඒ වෙලාවෙ නම් මං පොඩ්ඩක් එයා දිහා බැලුව.මටත් තෙරුනා එයා නම් ලස්සනයි තමයි කියල.යාලුව ඉද ගත්තෙ මටත් ඉස්සරහ පේලියෙන්.`
                 }
             },
             {
-                label: "පිටු 3 - 4",
+                label: "Pages 3 - 4",
                 left: {
                     num: "3",
-                    date: "2026 සැප්තැම්බර් 27 - අවසානය",
-                    title: "පිටේ ඇලවුණු පුංචි Stickers",
-                    text: `මටත් එයත් එක්ක කතා කරන්න ලොකු උවමනාවක් තිබුණත්, මම පොඩ්ඩක් එයාව ගණන් නොගෙන හිටියා. කොහොම හරි class එක ඉවර වෙනකන් අපිත් එක එක ඒවා කිය කිය හිනා වෙවී හිටියා.
-
-එයා මගේ පිටේ එදා පෑන් වල stickers වගයකුත් අලවලා තිබුණා; පස්සේ එයාම කියද්දි තමයි මම ඒක දැනගත්තේ. දැක්ක පළවෙනි දවස වුණත්, අවුරුදු ගාණක ඉඳන් දන්නවා වගේ දැනුණා.`
+                    date: "27/09/2026",
+                    title: "Continued",
+                    text: `ඌත් කොහොම හරි sir අහක බලනකන් ඉදල ටග්ගාල අර මං ලගට ආව අර කෙල්ලව talk කර ගන්න කියල.මට ඒ කෙල්ල ගැන ගානක් තිබ්බෙ නැතත් යාලුව talk කරපු නිසා මටත් talk කරන්න හිතුන.මගෙ යාලුව එතනම හිටපු තව යාලුවෙක් ලවා ඒ කෙල්ලගෙන් ඇහුව කොල්ලෙක් ඉන්නවද කියල.එයා කිව්ව ඔව් ඉන්නව කියල.අපි ඇහුව සිරාවටද කියල එයා ඔව් කිව්වම අපිත් එනම් ධමනියට අපිට එන්න බැරිද ගගා පොඩ්ඩක් විහිලු කරා.`
                 },
                 right: {
                     num: "4",
-                    date: "ඊළඟ පිටුව සඳහා...",
-                    title: "කතාවේ ඉදිරියට",
-                    text: `මේ දිනපොතේ ඊළඟ පිටුවට ඔයාගේ කතාවේ ඉතිරි කොටස එකතු කරන්න පුළුවන්.
-
-එදා දවසෙන් පස්සේ කතාව කොහොමද ගියේ කියලා ලියද්දි මේ පොත තවත් සම්පූර්ණ වෙයි.`,
-                    quote: "🌹 සමහර හමුවීම් අහම්බයක් වුණත්, ඒවා හදවතේ ලියවෙන්නේ කාලයකට මතක තියෙන්නයි."
+                    date: "27/09/2026",
+                    title: "Continued",
+                    text: `හැබැයි මටත් තේරුනා එයාට අපිත් එක්ක කතා කරන්න නම් ලොකු ඌමනාවක් තියෙයි කියල.මගෙ ඉස්කෝලෙ එහෙම අහල එහෙ ඉන්න එයාගෙ යාලුවො එහෙම අදුරනවද අහ අහ කතා කරන්න හැදුව.වැඩිය ගනන් ගත්තෙ නෑ අපි හැඹැයි.ඒත් මට එයා දිහා නොබල ඉන්න හිතුනෙ නෑ.සැරෙන් සැරේ එයා දිහා බැලුව මං.එක සැරයක් eye contact set වෙලා තත්පර 5ක් 6ක් වගේ එක දිගට බලන් හිටිය.`
+                }
+            },
+            {
+                label: "Pages 5 - 6",
+                left: {
+                    num: "5",
+                    date: "27/09/2026",
+                    title: "Continued",
+                    text: `ඒ වෙලේ නම් මගෙ හිතටත් මොකක් හරි උනා.හරි හුරුපුරුදුයි වගේ දැනුන කලින් ඉදල අදුරන්නෙ නැති උනත්.මටත් එයත් එක්ක කතා කරන්න ලොකූ උමනාවක් තිබ්බත් මං පොඩ්ඩක් එයාව ගනන් නොගෙන හිටිය.කොහොම හරි class එක ඉවර වෙනකන් අපිත් එක එක ඒව කිය කිය හිනා වෙවී හිටිය.එයා මගෙ පිටේ එදා පෑන් වල stickers වගයකුත් අලවල තිබ්බ.පස්සෙ එයාම කියද්දි තමයි මං දැනගත්තෙ ඒක.දැක්ක පලවෙනි දවස උනත් අවුරුදු ගානක ඉදන් දන්නව වගේ දැනුන.`
+                },
+                right: {
+                    num: "6",
+                    date: "27/09/2026",
+                    title: "End of Entry",
+                    text: `meka thamayi kathawa`
                 }
             }
         ];
@@ -440,7 +429,6 @@
                 <div class="entry-date">${page.date}</div>
                 <div class="entry-title">${page.title}</div>
                 <div class="entry-text">${page.text}</div>
-                ${page.quote ? `<div class="quote-box">${page.quote}</div>` : ""}
                 <div class="page-num">- ${page.num} -</div>
             `;
         }
