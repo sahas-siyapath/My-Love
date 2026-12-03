@@ -1,21 +1,476 @@
-<div class="page">
-    <div class="front">
-        <div class="date">2026 සැප්තැම්බර් 27 - ඉරිදා</div>
-        <div class="chapter-title">නොහිතූ හමුවීමක්...</div>
-        <div class="content">
-            එදා ඉරිදා දවසක්. මට Maths class තිබුණා. මට ඒ වෙද්දි අවුරුදු ගාණක් හිතේ තියන් හිටපු crush එකක් හිටියා. එදත් class ගියේ එයාව බලන්නම තමයි. class එකේ sir ගෑණු ළමයි පිරිමි ළමයි මාරු කරලනේ දාන්නේ. මම crush එකව පේන්න කියලා එයාට පේළි දෙක තුනක් පිටිපස්සෙන් ඉඳගන්න ගියා.
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මගේ දිනපොත - අපේ ආදර කතාව</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-            මගේ හොඳම යාළුවා ඒ වෙලාවේ තව කෙල්ලෙක්ව පෙන්නලා කිව්වා, "අඩෝ අරකි නම් මරු නේ, මට set කරගන්න ඕනේ" කියලා. මට ඒක ගාණක් වුණේ නෑ, මම ඒ කෙල්ල දිහා බැලුවෙවත් නෑ. කොහොම හරි මම ඉඳගත්තේ ඒ යාළුවා පෙන්නපු කෙල්ලට ඉස්සරහින්. එතකොට නම් මම පොඩ්ඩක් එයා දිහා බැලුවා. ඇත්තටම එයා ලස්සනයි තමයි කියලා මටත් තේරුණා.
+        body {
+            background-color: #2c211b;
+            background-image: radial-gradient(#3e2f26 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Noto Serif Sinhala', serif;
+            overflow: hidden;
+            padding: 15px;
+        }
 
-            යාළුවා ඉඳගත්තේ මටත් ඉස්සරහ පේළියෙන්. ඌත් sir අහක බලනකන් ඉඳලා ටක්ගාලා මගේ ළඟට ආවා, අර කෙල්ලව talk කරගන්න කියලා. මට කලින් ඒ ගැන ගාණක් නොතිබුණත්, යාළුවා talk කරපු නිසා මටත් කතා කරන්න හිතුණා. යාළුවා එතන හිටපු තව යාළුවෙක් ලවා ඇහුවා කොල්ලෙක් ඉන්නවද කියලා. එයා "ඔව් ඉන්නවා" කිව්වා. අපි "සිරාවටද?" කියලා අහලා, "එහෙනම් ධමනියට අපිට එන්න බැරිද?" ගගා පොඩ්ඩක් විහිළු කරා. හැබැයි එයාට අපිත් එක්ක කතා කරන්න ලොකු උවමනාවක් නැති බවත් මට තේරුණා.
+        /* Password Lock Screen */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 19, 14, 0.96);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
 
-            මගේ ඉස්කෝලේ එහෙම අහලා, එහේ ඉන්න එයාගේ යාළුවෝ අඳුරනවද කියලා අහ අහ කතා කරන්න හැදුවා. අපිත් වැඩිය ගණන් ගත්තේ නෑ. ඒත් මට එයා දිහා නොබලා ඉන්න හිතුණේ නෑ. සැරෙන් සැරේ එයා දිහා බැලුවා.
+        .lock-screen.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
 
-            එක සැරයක් eye contact set වෙලා තත්පර 5ක් 6ක් වගේ එක දිගට බලන් හිටියා. ඒ වෙලාවේ නම් මගේ හිතටත් මොකක් හරි වුණා. කලින් ඉඳලා අඳුරන්නේ නැතත්, හරිම හුරුපුරුදුයි වගේ දැනුණා. මටත් එයත් එක්ක කතා කරන්න ලොකු උවමනාවක් තිබුණත්, මම පොඩ්ඩක් එයාව ගණන් නොගෙන හිටියා.
+        .lock-card {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(145deg, #4b2519, #2f150d);
+            border: 2px solid #c89d54;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            color: #f4ecd8;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+        }
 
-            කොහොම හරි class එක ඉවර වෙනකන් අපිත් එක එක ඒවා කිය කිය හිනා වෙවී හිටියා. එයා මගේ පිටේ එදා පෑන් වල stickers වගයකුත් අලවලා තිබුණා; පස්සේ එයාම කියද්දි තමයි මම ඒක දැනගත්තේ. දැක්ක පළවෙනි දවස වුණත්, අවුරුදු ගාණක ඉඳන් දන්නවා වගේ දැනුණා...
+        .lock-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #e6c88a;
+        }
+
+        .lock-card h2 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.7rem;
+            color: #e6c88a;
+            margin-bottom: 6px;
+        }
+
+        .lock-card p {
+            font-size: 0.92rem;
+            color: #d8c39e;
+            margin-bottom: 20px;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #b58947;
+            background: #22140f;
+            color: #fff5e1;
+            font-size: 1.05rem;
+            text-align: center;
+            letter-spacing: 3px;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .pass-input:focus {
+            border-color: #f0cf8b;
+            box-shadow: 0 0 10px rgba(240, 207, 139, 0.25);
+        }
+
+        .unlock-btn {
+            width: 100%;
+            background-color: #9c6b3b;
+            color: #fff6e5;
+            border: 1px solid #e6c88a;
+            padding: 11px 20px;
+            border-radius: 25px;
+            font-family: 'Noto Serif Sinhala', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .unlock-btn:hover {
+            background-color: #b57e48;
+        }
+
+        .error-msg {
+            color: #ff9c8a;
+            font-size: 0.88rem;
+            min-height: 22px;
+            margin-top: 10px;
+        }
+
+        /* පොතේ ප්‍රධාන රාමුව */
+        .book-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 620px;
+            perspective: 1800px;
+        }
+
+        .book {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transform-origin: left center;
+            transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            border-radius: 4px 16px 16px 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 4px 16px 16px 4px;
+            padding: 32px 28px 28px 40px;
+            overflow-y: auto;
+            background-color: #f4ecd8;
+            background-image: 
+                linear-gradient(to right, rgba(62, 43, 28, 0.28) 0%, rgba(62, 43, 28, 0.05) 6%, transparent 15%),
+                radial-gradient(circle at 80% 20%, rgba(210, 180, 140, 0.25), transparent 60%),
+                radial-gradient(circle at 20% 85%, rgba(184, 148, 102, 0.2), transparent 50%),
+                repeating-linear-gradient(transparent, transparent 29px, rgba(139, 115, 85, 0.22) 30px);
+            box-shadow: inset 0 0 45px rgba(139, 105, 65, 0.35);
+            color: #3b2a1e;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            background-color: #ebe0c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(92, 69, 50, 0.3);
+            font-size: 14px;
+            border-radius: 16px 4px 4px 16px;
+        }
+
+        .cover {
+            background: linear-gradient(135deg, #5c2a1d 0%, #3a1810 100%);
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.5) 0%, transparent 10%),
+                radial-gradient(circle at center, rgba(255,215,150,0.08), transparent 70%);
+            border: 3px solid #8c6239;
+            color: #e6c88a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.7);
+        }
+
+        .cover-border {
+            border: 2px solid rgba(230, 200, 138, 0.5);
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cover h1 {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .cover p {
+            font-size: 1.05rem;
+            color: #d4b475;
+        }
+
+        .cover .heart {
+            font-size: 2rem;
+            margin: 18px 0;
+            color: #c95b4b;
+        }
+
+        .date {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #8b4513;
+            border-bottom: 1px dashed #8b4513;
+            display: inline-block;
+            margin-bottom: 14px;
+            padding-bottom: 2px;
+        }
+
+        .chapter-title {
+            font-family: 'Abhaya Libre', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #5c2a1d;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .content {
+            font-size: 1.02rem;
+            line-height: 30px;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 12px;
+            right: 22px;
+            font-size: 0.85rem;
+            color: #7a5c43;
+            font-weight: 600;
+        }
+
+        .controls {
+            margin-top: 18px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        button.nav-btn {
+            background-color: #8c6239;
+            color: #f4ecd8;
+            border: 1px solid #d4b475;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-family: 'Noto Serif Sinhala', serif;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        button.nav-btn:hover:not(:disabled) {
+            background-color: #a67646;
+            transform: translateY(-2px);
+        }
+
+        button.nav-btn:disabled {
+            background-color: #4a3828;
+            color: #8c7a6b;
+            border-color: #5c4938;
+            cursor: not-allowed;
+        }
+
+        .front::-webkit-scrollbar {
+            width: 5px;
+        }
+        .front::-webkit-scrollbar-thumb {
+            background: rgba(139, 105, 65, 0.4);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-card">
+            <div class="lock-icon">🔒</div>
+            <h2>රහස් දිනපොත</h2>
+            <p>දිනපොත කියවීමට මුරපදය (Password) ඇතුළත් කරන්න</p>
+            <form id="unlockForm">
+                <input type="password" id="passInput" class="pass-input" placeholder="••••" autocomplete="off" required>
+                <button type="submit" class="unlock-btn">දිනපොත විවෘත කරන්න</button>
+            </form>
+            <div class="error-msg" id="errorMsg"></div>
         </div>
-        <div class="page-number">- 1 -</div>
     </div>
-    <div class="back"></div>
-</div>
+
+    <div class="book-container">
+        <div class="book" id="book">
+            
+            <!-- 1. පිටකවරය -->
+            <div class="page">
+                <div class="front cover">
+                    <div class="cover-border">
+                        <p>2026</p>
+                        <div class="heart">❦</div>
+                        <h1>මගේ දිනපොත</h1>
+                        <p>හදවතේ ලියවුණු අපේ ආදර කතාව...</p>
+                        <p style="margin-top: 36px; font-size: 0.85rem; opacity: 0.8;">(පිටුව පෙරළීමට Click කරන්න)</p>
+                    </div>
+                </div>
+                <div class="back"></div>
+            </div>
+
+            <!-- 2. පළමු පිටුව (2026/09/27) -->
+            <div class="page">
+                <div class="front">
+                    <div class="date">2026 සැප්තැම්බර් 27 - ඉරිදා</div>
+                    <div class="chapter-title">නොහිතූ හමුවීමක්...</div>
+                    <div class="content">
+                        එදා ඉරිදා දවසක්. මට Maths class තිබුණා. මට ඒ වෙද්දි අවුරුදු ගාණක් හිතේ තියන් හිටපු crush එකක් හිටියා. එදත් class ගියේ එයාව බලන්නම තමයි. class එකේ sir ගෑණු ළමයි පිරිමි ළමයි මාරු කරලනේ දාන්නේ. මම crush එකව පේන්න කියලා එයාට පේළි දෙක තුනක් පිටිපස්සෙන් ඉඳගන්න ගියා.
+
+                        මගේ හොඳම යාළුවා ඒ වෙලාවේ තව කෙල්ලෙක්ව පෙන්නලා කිව්වා, "අඩෝ අරකි නම් මරු නේ, මට set කරගන්න ඕනේ" කියලා. මට ඒක ගාණක් වුණේ නෑ, මම ඒ කෙල්ල දිහා බැලුවෙවත් නෑ. කොහොම හරි මම ඉඳගත්තේ ඒ යාළුවා පෙන්නපු කෙල්ලට ඉස්සරහින්. එතකොට නම් මම පොඩ්ඩක් එයා දිහා බැලුවා. ඇත්තටම එයා ලස්සනයි තමයි කියලා මටත් තේරුණා.
+
+                        යාළුවා ඉඳගත්තේ මටත් ඉස්සරහ පේළියෙන්. ඌත් sir අහක බලනකන් ඉඳලා ටක්ගාලා මගේ ළඟට ආවා, අර කෙල්ලව talk කරගන්න කියලා. මට කලින් ඒ ගැන ගාණක් නොතිබුණත්, යාළුවා talk කරපු නිසා මටත් කතා කරන්න හිතුණා. යාළුවා එතන හිටපු තව යාළුවෙක් ලවා ඇහුවා කොල්ලෙක් ඉන්නවද කියලා. එයා "ඔව් ඉන්නවා" කිව්වා. අපි "සිරාවටද?" කියලා අහලා, "එහෙනම් ධමනියට අපිට එන්න බැරිද?" ගගා පොඩ්ඩක් විහිළු කරා. හැබැයි එයාට අපිත් එක්ක කතා කරන්න ලොකු උවමනාවක් නැති බවත් මට තේරුණා.
+
+                        මගේ ඉස්කෝලේ එහෙම අහලා, එහේ ඉන්න එයාගේ යාළුවෝ අඳුරනවද කියලා අහ අහ කතා කරන්න හැදුවා. අපිත් වැඩිය ගණන් ගත්තේ නෑ. ඒත් මට එයා දිහා නොබලා ඉන්න හිතුණේ නෑ. සැරෙන් සැරේ එයා දිහා බැලුවා.
+
+                        එක සැරයක් eye contact set වෙලා තත්පර 5ක් 6ක් වගේ එක දිගට බලන් හිටියා. ඒ වෙලාවේ නම් මගේ හිතටත් මොකක් හරි වුණා. කලින් ඉඳලා අඳුරන්නේ නැතත්, හරිම හුරුපුරුදුයි වගේ දැනුණා. මටත් එයත් එක්ක කතා කරන්න ලොකු උවමනාවක් තිබුණත්, මම පොඩ්ඩක් එයාව ගණන් නොගෙන හිටියා.
+
+                        කොහොම හරි class එක ඉවර වෙනකන් අපිත් එක එක ඒවා කිය කිය හිනා වෙවී හිටියා. එයා මගේ පිටේ එදා පෑන් වල stickers වගයකුත් අලවලා තිබුණා; පස්සේ එයාම කියද්දි තමයි මම ඒක දැනගත්තේ. දැක්ක පළවෙනි දවස වුණත්, අවුරුදු ගාණක ඉඳන් දන්නවා වගේ දැනුණා...
+                    </div>
+                    <div class="page-number">- 1 -</div>
+                </div>
+                <div class="back"></div>
+            </div>
+
+            <!-- 3. අවසාන පිටකවරය -->
+            <div class="page">
+                <div class="front cover">
+                    <div class="cover-border">
+                        <div class="heart">♥</div>
+                        <p style="font-size: 1.3rem;">නිමි... නොවන අපේ කතාව</p>
+                        <p style="margin-top: 15px; font-size: 0.9rem;">සදා ආදරයෙන්</p>
+                    </div>
+                </div>
+                <div class="back"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="nav-btn" id="prevBtn" disabled>❮ පෙර පිටුව</button>
+        <button class="nav-btn" id="nextBtn">ඊළඟ පිටුව ❯</button>
+        <button class="nav-btn" id="lockBtn">🔒 Lock</button>
+    </div>
+
+    <script>
+        // කැමති Password එකක් මෙතන දාන්න
+        const SECRET_PASSCODE = "2026";
+
+        const lockScreen = document.getElementById('lockScreen');
+        const unlockForm = document.getElementById('unlockForm');
+        const passInput = document.getElementById('passInput');
+        const errorMsg = document.getElementById('errorMsg');
+        const lockBtn = document.getElementById('lockBtn');
+
+        unlockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (passInput.value === SECRET_PASSCODE) {
+                errorMsg.textContent = "";
+                passInput.value = "";
+                lockScreen.classList.add('unlocked');
+            } else {
+                errorMsg.textContent = "මුරපදය වැරදියි! නැවත උත්සාහ කරන්න.";
+                passInput.select();
+            }
+        });
+
+        lockBtn.addEventListener('click', () => {
+            lockScreen.classList.remove('unlocked');
+            passInput.value = "";
+            errorMsg.textContent = "";
+            setTimeout(() => passInput.focus(), 100);
+        });
+
+        // Book Page Flip Logic
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentPage = 0;
+
+        function updateZIndex() {
+            pages.forEach((page, index) => {
+                if (index < currentPage) {
+                    page.style.zIndex = index + 1;
+                } else {
+                    page.style.zIndex = pages.length - index;
+                }
+            });
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+        }
+
+        function flipNext() {
+            if (currentPage < pages.length - 1) {
+                pages[currentPage].classList.add('flipped');
+                currentPage++;
+                updateZIndex();
+            }
+        }
+
+        function flipPrev() {
+            if (currentPage > 0) {
+                currentPage--;
+                pages[currentPage].classList.remove('flipped');
+                updateZIndex();
+            }
+        }
+
+        nextBtn.addEventListener('click', flipNext);
+        prevBtn.addEventListener('click', flipPrev);
+
+        pages.forEach((page, index) => {
+            page.addEventListener('click', () => {
+                if (index === currentPage) {
+                    flipNext();
+                } else if (index === currentPage - 1) {
+                    flipPrev();
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lockScreen.classList.contains('unlocked')) return;
+            if (e.key === 'ArrowRight') flipNext();
+            if (e.key === 'ArrowLeft') flipPrev();
+        });
+
+        updateZIndex();
+    </script>
+</body>
+</html>
