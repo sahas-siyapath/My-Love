@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>මගේ දිනපොත - Rose Vintage Book</title>
+    <title>My Love</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700&family=Noto+Serif+Sinhala:wght@400;600&display=swap" rel="stylesheet">
@@ -332,11 +332,11 @@
     <!-- Lock Screen -->
     <div class="lock-screen" id="lockScreen">
         <div class="lock-card">
-            <h2>🌹 රහස් දිනපොත</h2>
-            <p>පොත විවෘත කිරීමට මුරපදය ඇතුළත් කරන්න</p>
+            <h2>unsaid feelings</h2>
+            <p>Enter password</p>
             <form id="unlockForm">
                 <input type="password" id="passInput" class="pass-input" placeholder="••••" autocomplete="off" required>
-                <button type="submit" class="unlock-btn">දිනපොත ඇරඹන්න</button>
+                <button type="submit" class="unlock-btn">Start</button>
             </form>
             <div class="error-msg" id="errorMsg"></div>
         </div>
@@ -350,9 +350,9 @@
     </div>
 
     <div class="controls">
-        <button class="book-btn" id="prevSpread" disabled>❮ පෙර පිටු</button>
-        <span class="spread-indicator" id="spreadLabel">පිටු 1 - 2</span>
-        <button class="book-btn" id="nextSpread">ඊළඟ පිටු ❯</button>
+        <button class="book-btn" id="prevSpread" disabled>❮ Previous</button>
+        <span class="spread-indicator" id="spreadLabel">page 1 - 2</span>
+        <button class="book-btn" id="nextSpread">Next ❯</button>
         <button class="book-btn" id="lockBtn">🔒 Lock</button>
     </div>
 
@@ -372,7 +372,7 @@
                 passInput.value = "";
                 lockScreen.classList.add("unlocked");
             } else {
-                errorMsg.textContent = "මුරපදය වැරදියි! නැවත උත්සාහ කරන්න.";
+                errorMsg.textContent = "wrong password,please try again.";
                 passInput.select();
             }
         });
